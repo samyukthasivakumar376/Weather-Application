@@ -16,7 +16,7 @@ import CloudIcon from "@mui/icons-material/Cloud";
 
 import SearchBox from "./components/SearchBox";
 import InfoBox from "./components/InfoBox";
-
+import Forecast from "./components/Forecast";
 import { getWeatherInfo } from "./services/weatherService";
 
 function WeatherApp() {
@@ -127,9 +127,14 @@ function WeatherApp() {
             </Alert>
           )}
 
+          
           {!loading && weather && !error && (
-            <InfoBox info={weather} unit={unit} />
-          )}
+          <>
+          <InfoBox info={weather} unit={unit} />
+          <Forecast forecast={weather?.forecast} unit={unit} />
+          </>
+           )}
+
 
           {lastUpdated && (
             <Typography
