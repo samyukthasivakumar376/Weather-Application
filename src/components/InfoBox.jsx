@@ -1,166 +1,138 @@
 
-
-import React from "react";
 import {
-  Card,
-  CardContent,
-  Typography,
   Box,
-  Grid,
+  Paper,
+  Typography,
+  Chip,
 } from "@mui/material";
 
-import WbSunnyIcon from "@mui/icons-material/WbSunny";
-import CloudIcon from "@mui/icons-material/Cloud";
-import ThunderstormIcon from "@mui/icons-material/Thunderstorm";
-import AcUnitIcon from "@mui/icons-material/AcUnit";
-import WaterDropIcon from "@mui/icons-material/WaterDrop";
-import AirIcon from "@mui/icons-material/Air";
-import DeviceThermostatIcon from "@mui/icons-material/DeviceThermostat";
-
 function InfoBox({ info, unit }) {
+  if (!info) return null;
 
-  const temp = info.temperature;
+  const convertTemperature = (temperature) => {
+    const value =
+      unit === "F"
+        ? (temperature * 9) / 5 + 32
+        : temperature;
 
-  const getWeatherIcon = () => {
-    if (temp <= 0) return <AcUnitIcon sx={{ fontSize: 75 }} />;
-
-    const condition = info.weatherMain?.toLowerCase();
-
-    if (condition === "thunderstorm") {
-      return <ThunderstormIcon sx={{ fontSize: 75 }} />;
-    }
-
-    if (condition === "rain" || condition === "drizzle") {
-      return <WaterDropIcon sx={{ fontSize: 75 }} />;
-    }
-
-    if (condition === "snow") {
-      return <AcUnitIcon sx={{ fontSize: 75 }} />;
-    }
-
-    if (condition === "clouds" || condition === "mist" ||
-        condition === "fog" || condition === "haze") {
-      return <CloudIcon sx={{ fontSize: 75 }} />;
-    }
-
-    return <WbSunnyIcon sx={{ fontSize: 75 }} />;
+    return Math.round(value);
   };
 
-  const convertTemp = (value) => {
-    if (unit === "F") {
-      return (value * 9 / 5) + 32;
-    }
-    return value;
-  };
+  const temperature = convertTemperature(info.temperature);
+  const minTemperature = convertTemperature(info.minTemperature);
+  const maxTemperature = convertTemperature(info.maxTemperature);
 
-  const getTemperatureColor = () => {
-    if (temp > 30) return "#ff5252";
-    if (temp < 10) return "#42a5f5";
-    return "#ffffff";
-  };
-
-  const getBackground = () => {
-    if (temp <= 0) return "linear-gradient(135deg, #263b68, #9bbbd8)";
-    if (info.weatherMain === "Rain" ||
-        info.weatherMain === "Thunderstorm") {
-      return "linear-gradient(135deg, #26364a, #607d8b)";
-    }
-    if (info.weatherMain === "Clouds" ||
-        info.weatherMain === "Mist") {
-      return "linear-gradient(135deg, #546e7a, #90a4ae)";
-    }
-    return "linear-gradient(135deg, #1565c0, #42a5f5)";
-  };
-
-  const displayTemp = (value) =>
-    `${convertTemp(value).toFixed(1)}°${unit}`;
+  const iconUrl = info.weatherIcon
+    ? `https://openweathermap.org/img/wn/${info.weatherIcon}@4x.png`
+    : null;
 
   return (
-    <Card
+    <Paper
+      elevation={3}
+      className="weather-card"
       sx={{
-        maxWidth: 650,
-        margin: "30px auto",
+        mt: 3,
+        p: { xs: 2, sm: 3, md: 4 },
         borderRadius: 4,
-        background: getBackground(),
-        color: "white",
-        boxShadow: 6,
+        background:
+          "linear-gradient(135deg, #dceeff 0%, #f4f8ff 100%)",
+        overflow: "hidden",
       }}
     >
-      <CardContent sx={{ padding: 4 }}>
-
-        <Box textAlign="center">
-
-          <Typography variant="h4" fontWeight="bold">
-            {info.city}, {info.country}
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "flex-start",
+          flexWrap: "wrap",
+          gap: 2,
+        }}
+      >
+        <Box>
+          <Typography
+            variant="overline"
+            color="primary"
+            fontWeight="bold"
+          >
+            CURRENT WEATHER
           </Typography>
-
-          <Typography variant="subtitle1" sx={{ mt: 1 }}>
-            {info.description}
-          </Typography>
-
-          <Box sx={{ my: 2 }}>
-            {getWeatherIcon()}
-          </Box>
 
           <Typography
-            variant="h2"
-            fontWeight="bold"
-            sx={{ color: getTemperatureColor() }}
+            variant="h4"
+            fontWeight="800"
+            sx={{ color: "#17324d" }}
           >
-            {displayTemp(info.temperature)}
+            {info.city}
           </Typography>
 
-          <Typography variant="body1">
-            Current temperature
+          <Typography color="text.secondary">
+            {info.country}
           </Typography>
 
+          <Chip
+            label={info.description}
+            color="primary"
+            variant="outlined"
+            sx={{
+              mt: 2,
+              textTransform: "capitalize",
+              fontWeight: 600,
+            }}
+          />
         </Box>
 
-        <Grid container spacing={2} sx={{ mt: 3 }}>
+        {iconUrl && (
+          <Box
+            component="img"
+            src={iconUrl}
+            alt={info.description}
+            sx={{
+              width: { xs: 90, sm: 130 },
+              height: { xs: 90, sm: 130 },
+              objectFit: "contain",
+            }}
+          />
+        )}
+      </Box>
 
-          <Grid size={{ xs: 12, sm: 4 }}>
-            <Box textAlign="center">
-              <DeviceThermostatIcon />
-              <Typography variant="body2">
-                Min / Max
-              </Typography>
-              <Typography fontWeight="bold">
-                {displayTemp(info.minTemperature)} /
-                {displayTemp(info.maxTemperature)}
-              </Typography>
-            </Box>
-          </Grid>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: 3,
+          mt: 2,
+        }}
+      >
+        <Typography
+          sx={{
+            fontSize: { xs: "3.5rem", sm: "5rem" },
+            fontWeight: 800,
+            color: "#102a43",
+            lineHeight: 1,
+          }}
+        >
+          {temperature}°
+          {unit}
+        </Typography>
 
-          <Grid size={{ xs: 12, sm: 4 }}>
-            <Box textAlign="center">
-              <WaterDropIcon />
-              <Typography variant="body2">
-                Humidity
-              </Typography>
-              <Typography fontWeight="bold">
-                {info.humidity}%
-              </Typography>
-            </Box>
-          </Grid>
+        <Box>
+          <Typography color="text.secondary">
+            Today's temperature
+          </Typography>
 
-          <Grid size={{ xs: 12, sm: 4 }}>
-            <Box textAlign="center">
-              <AirIcon />
-              <Typography variant="body2">
-                Wind Speed
-              </Typography>
-              <Typography fontWeight="bold">
-                {info.windSpeed} m/s
-              </Typography>
-            </Box>
-          </Grid>
-
-        </Grid>
-
-      </CardContent>
-    </Card>
+          <Typography
+            fontWeight="bold"
+            sx={{ color: "#17324d", mt: 0.5 }}
+          >
+            H: {maxTemperature}° {unit}
+            {"  "}
+            L: {minTemperature}° {unit}
+          </Typography>
+        </Box>
+      </Box>
+    </Paper>
   );
 }
 
 export default InfoBox;
-

@@ -55,24 +55,32 @@ function WeatherApp() {
 
   return (
     <Box
-      sx={{
-        minHeight: "100vh",
-        py: 5,
-        background: "linear-gradient(135deg, #0d1b2a, #1b4965)",
-      }}
+  className="weather-dashboard"
+  sx={{
+    minHeight: "100vh",
+    py: { xs: 2, md: 5 },
+    px: { xs: 1, sm: 2 },
+    background:
+      "linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%)",
+  }}
     >
+    
 
-      <Container maxWidth="md">
+      
+      <Container maxWidth="lg" className="dashboard-container">
 
+        
         <Paper
-          elevation={5}
-          sx={{
-            padding: { xs: 2, sm: 4 },
-            borderRadius: 4,
-            backgroundColor: "#f5f8fc",
-          }}
-        >
-
+        elevation={10}
+        sx={{
+         p: { xs: 2, sm: 3, md: 4 },
+         borderRadius: { xs: 3, md: 5 },
+         background: "linear-gradient(145deg, #ffffff, #f1f6fc)",
+         boxShadow: "0 20px 60px rgba(0, 0, 0, 0.25)",
+         overflow: "hidden",
+         }}
+>
+         
           <Box textAlign="center" sx={{ mb: 3 }}>
 
             <CloudIcon
@@ -80,13 +88,20 @@ function WeatherApp() {
             />
 
             <Typography
-              variant="h3"
-              fontWeight="bold"
-              color="primary"
-              sx={{ fontSize: { xs: "2rem", sm: "3rem" } }}
-            >
-              Weather App
-            </Typography>
+            
+  variant="h3"
+  fontWeight="800"
+  textAlign="center"
+  sx={{
+    color: "#17324d",
+    mb: 1,
+    fontSize: { xs: "2rem", sm: "2.6rem" },
+    letterSpacing: "-1px",
+  }}
+>
+  Weather Dashboard
+</Typography>
+             
 
             <Typography color="text.secondary">
               Discover the weather anywhere in the world
