@@ -1,79 +1,80 @@
 
-import { Box, Card, CardContent, Typography } from "@mui/material";
+import { Box, Paper, Typography } from "@mui/material";
 
 function Forecast({ forecast, unit }) {
-  if (!forecast || forecast.length === 0) {
-    return null;
-  }
+  if (!forecast?.length) return null;
 
-  const convertTemperature = (temperature) => {
-    if (unit === "F") {
-      return Math.round((temperature * 9) / 5 + 32);
-    }
-    return Math.round(temperature);
-  };
+  const convertTemperature = (temperature) =>
+    Math.round(
+      unit === "F" ? (temperature * 9) / 5 + 32 : temperature
+    );
 
   return (
-    <Box sx={{ mt: 4 }}>
+    <Box className="dashboard-section">
       <Typography
         variant="h5"
-        fontWeight="bold"
+        fontWeight="800"
         sx={{ mb: 2, color: "#17324d" }}
       >
-        5-Day Forecast
+        5-Day Weather Forecast
       </Typography>
 
       <Box
         sx={{
-          display: "flex",
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "repeat(2, minmax(0, 1fr))",
+            sm: "repeat(3, minmax(0, 1fr))",
+            md: "repeat(5, minmax(0, 1fr))",
+          },
           gap: 2,
-          overflowX: "auto",
-          pb: 2,
         }}
       >
         {forecast.map((day) => (
-          <Card
+          <Paper
             key={day.date}
+            className="weather-card"
             elevation={2}
             sx={{
-              minWidth: 135,
-              flex: "1 0 135px",
+              p: 2,
               textAlign: "center",
-              borderRadius: 3,
-              backgroundColor: "#ffffff",
+              borderRadius: 4,
+              background: "linear-gradient(180deg, #ffffff, #edf5ff)",
             }}
           >
-            <CardContent>
-              <Typography fontWeight="bold" color="#17324d">
-                {day.day}
-              </Typography>
+            <Typography fontWeight="bold" color="#17324d">
+              {day.day}
+            </Typography>
 
-              <Box
-                component="img"
-                src={`https://openweathermap.org/img/wn/${day.icon}@2x.png`}
-                alt={day.description}
-                sx={{ width: 65, height: 65 }}
-              />
+            <Box
+              component="img"
+              src={`https://openweathermap.org/img/wn/${day.icon}@2x.png`}
+              alt={day.description}
+              sx={{ width: 75, height: 75 }}
+            />
 
-              <Typography
-                variant="body2"
-                sx={{ textTransform: "capitalize", minHeight: 38 }}
-              >
-                {day.description}
-              </Typography>
+            <Typography
+              variant="body2"
+              sx={{
+                textTransform: "capitalize",
+                minHeight: 40,
+                color: "text.secondary",
+              }}
+            >
+              {day.description}
+            </Typography>
 
-              <Typography fontWeight="bold" sx={{ mt: 1 }}>
-                {convertTemperature(day.maxTemperature)}°
-                {" / "}
-                {convertTemperature(day.minTemperature)}°
-                {unit}
-              </Typography>
+            <Typography fontWeight="800" color="#17324d">
+              {convertTemperature(day.maxTemperature)}°
+              {" / "}
+              {convertTemperature(day.minTemperature)}°
+              {unit}
+            </Typography>
 
-              <Typography variant="caption" color="text.secondary">
-                Rain: {Math.round(day.probabilityOfPrecipitation)}%
-              </Typography>
-            </CardContent>
-          </Card>
+            <Typography variant="caption" color="text.secondary">
+              Rain: {Math.round(day.probabilityOfPrecipitation)}%
+            </Typography>
+          </Paper>
         ))}
       </Box>
     </Box>
@@ -81,3 +82,4 @@ function Forecast({ forecast, unit }) {
 }
 
 export default Forecast;
+

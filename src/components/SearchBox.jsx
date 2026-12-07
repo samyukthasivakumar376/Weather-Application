@@ -1,66 +1,93 @@
 
-import React, { useState } from "react";
-import TextField from "@mui/material/TextField";
-import Button from "@mui/material/Button";
+
+import { useState } from "react";
+import {
+  Box,
+  TextField,
+  Button,
+  InputAdornment,
+} from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
+import LocationCityIcon from "@mui/icons-material/LocationCity";
 
 function SearchBox({ onSearch }) {
-
   const [city, setCity] = useState("");
+  const [error, setError] = useState("");
 
-  const handleChange = (event) => {
-    setCity(event.target.value);
-  };
-
-  const handleSubmit = (event) => {
+  const handleSearch = (event) => {
     event.preventDefault();
 
-    if (city.trim().length < 2) {
+    const searchCity = city.trim();
+
+    if (searchCity.length < 2) {
+      setError("Please enter a valid city name.");
       return;
     }
 
-    onSearch(city.trim());
+    setError("");
+    onSearch(searchCity);
     setCity("");
   };
 
-  const isInvalid = city.trim().length < 2;
-
   return (
-    <div>
-      <h2>Search Weather by City</h2>
+    <Box
+      component="form"
+      onSubmit={handleSearch}
+      sx={{
+        display: "flex",
+        flexDirection: { xs: "column", sm: "row" },
+        gap: 1.5,
+        width: "100%",
+        maxWidth: 650,
+        mx: "auto",
+        mt: 3,
+      }}
+    >
+      <TextField
+        fullWidth
+        value={city}
+        onChange={(event) => {
+          setCity(event.target.value);
+          if (error) setError("");
+        }}
+        placeholder="Search city or location..."
+        error={Boolean(error)}
+        helperText={error || " "}
+        InputProps={{
+          startAdornment: (
+            <InputAdornment position="start">
+              <LocationCityIcon color="action" />
+            </InputAdornment>
+          ),
+        }}
+        sx={{
+          "& .MuiOutlinedInput-root": {
+            borderRadius: 3,
+            backgroundColor: "#ffffff",
+          },
+        }}
+      />
 
-      <form onSubmit={handleSubmit}>
-
-        <TextField
-          label="Enter City Name"
-          placeholder="Example: Chennai"
-          value={city}
-          onChange={handleChange}
-          fullWidth
-          helperText={
-            city.trim().length === 0
-              ? "Please enter a city name"
-              : isInvalid
-              ? "City name must contain at least 2 characters"
-              : " "
-          }
-          error={isInvalid}
-        />
-
-        <br />
-        <br />
-
-        <Button
-          type="submit"
-          variant="contained"
-          startIcon={<SearchIcon />}
-          disabled={isInvalid}
-        >
-          Search Weather
-        </Button>
-
-      </form>
-    </div>
+      <Button
+        type="submit"
+        variant="contained"
+        startIcon={<SearchIcon />}
+        sx={{
+          minWidth: { xs: "100%", sm: 145 },
+          height: 56,
+          borderRadius: 3,
+          fontWeight: 700,
+          textTransform: "none",
+          fontSize: "1rem",
+          background: "linear-gradient(135deg, #1976d2, #1565c0)",
+          "&:hover": {
+            background: "linear-gradient(135deg, #1565c0, #0d47a1)",
+          },
+        }}
+      >
+        Search
+      </Button>
+    </Box>
   );
 }
 

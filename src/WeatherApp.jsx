@@ -112,20 +112,36 @@ function WeatherApp() {
           <SearchBox onSearch={updateInfo} />
 
           <Box
-            display="flex"
-            justifyContent="center"
-            sx={{ mt: 2 }}
-          >
-            <FormControlLabel
-              control={
-                <Switch
-                  checked={unit === "F"}
-                  onChange={handleUnitChange}
-                />
-              }
-              label={unit === "C" ? "Celsius (°C)" : "Fahrenheit (°F)"}
-            />
-          </Box>
+  sx={{
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    mt: 3,
+    mb: 2,
+    gap: 1,
+  }}
+>
+   <Typography
+    fontWeight={unit === "C" ? "bold" : "normal"}
+    color={unit === "C" ? "primary" : "text.secondary"}
+  >
+    °C
+  </Typography>
+           
+                 <Switch
+    checked={unit === "F"}
+    onChange={handleUnitChange}
+    color="primary"
+  />
+
+  <Typography
+    fontWeight={unit === "F" ? "bold" : "normal"}
+    color={unit === "F" ? "primary" : "text.secondary"}
+  >
+    °F
+  </Typography>
+</Box>
+              
 
           {loading && (
             <Box textAlign="center" sx={{ mt: 3 }}>
