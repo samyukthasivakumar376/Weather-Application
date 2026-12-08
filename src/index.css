@@ -93,3 +93,60 @@ img {
     margin-top: 20px;
   }
 }
+
+/* =================================
+   RESPONSIVE WEATHER DASHBOARD
+================================= */
+
+/* Small mobile devices */
+@media screen and (max-width: 480px) {
+  .dashboard-container {
+    padding: 10px !important;
+  }
+
+  .weather-dashboard {
+    padding: 12px 4px !important;
+  }
+
+  .dashboard-section {
+    margin-top: 18px;
+  }
+
+  .weather-card {
+    border-radius: 14px !important;
+  }
+
+  h5 {
+    font-size: 1.15rem !important;
+  }
+}
+
+/* Mobile and tablet */
+@media screen and (max-width: 768px) {
+  .dashboard-container {
+    width: 100%;
+  }
+
+  .dashboard-section {
+    margin-top: 22px;
+  }
+
+  .weather-card:hover {
+    transform: none;
+  }
+}
+
+/* Tablet and small laptop */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .dashboard-container {
+    max-width: 960px;
+    padding: 20px;
+  }
+}
+
+/* Prevent horizontal page overflow */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
