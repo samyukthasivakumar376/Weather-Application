@@ -1,48 +1,75 @@
 
 
 import { Box, Paper, Typography } from "@mui/material";
+import { convertTemperature } from "../utils/temperature";
 
-function WeatherDetails({ weather, unit }) {
+export default function WeatherDetails({ weather, unit }) {
   if (!weather) return null;
-
-  const temperature =
-    unit === "F"
-      ? (weather.feelsLike * 9) / 5 + 32
-      : weather.feelsLike;
 
   const formatTime = (timestamp) => {
     if (!timestamp) return "--";
 
-    return new Date(
+    const localTime = new Date(
       (timestamp + weather.timezone) * 1000
-    ).toLocaleTimeString("en-US", {
+    );
+
+    return localTime.toLocaleTimeString("en-US", {
       hour: "2-digit",
       minute: "2-digit",
+      hour12: true,
       timeZone: "UTC",
     });
   };
 
   const details = [
-    { label: "Feels Like", value: `${Math.round(temperature)}°${unit}`, icon: "🌡️" },
-    { label: "Humidity", value: `${weather.humidity}%`, icon: "💧" },
-    { label: "Wind Speed", value: `${weather.windSpeed} m/s`, icon: "🌬️" },
-    { label: "Pressure", value: `${weather.pressure} hPa`, icon: "📊" },
-    { label: "Sunrise", value: formatTime(weather.sunrise), icon: "🌅" },
-    { label: "Sunset", value: formatTime(weather.sunset), icon: "🌇" },
+    {
+      label: "Feels Like",
+      value: `${convertTemperature(weather.feelsLike, unit)}°${unit}`,
+      icon: "🌡️",
+    },
+    {
+      label: "Humidity",
+      value: `${weather.humidity}%`,
+      icon: "💧",
+    },
+    {
+      label: "Wind Speed",
+      value: `${weather.windSpeed} m/s`,
+      icon: "💨",
+    },
+    {
+      label: "Pressure",
+      value: `${weather.pressure} hPa`,
+      icon: "📊",
+    },
+    {
+      label: "Sunrise",
+      value: formatTime(weather.sunrise),
+      icon: "🌅",
+    },
+    {
+      label: "Sunset",
+      value: formatTime(weather.sunset),
+      icon: "🌇",
+    },
   ];
 
   return (
     <Box className="dashboard-section">
-      <Typography variant="h5" fontWeight="800" sx={{ mb: 2, color: "#17324d" }}>
-        Weather Highlights
+      <Typography
+        variant="h5"
+        fontWeight="bold"
+        sx={{ mb: 2, color: "#ffffff" }}
+      >
+        Weather Details
       </Typography>
 
       <Box
         sx={{
           display: "grid",
           gridTemplateColumns: {
-            xs: "repeat(2, minmax(0, 1fr))",
-            sm: "repeat(3, minmax(0, 1fr))",
+            xs: "repeat(2, 1fr)",
+            sm: "repeat(3, 1fr)",
           },
           gap: 2,
         }}
@@ -50,27 +77,31 @@ function WeatherDetails({ weather, unit }) {
         {details.map((item) => (
           <Paper
             key={item.label}
+            elevation={3}
             className="weather-card"
-            elevation={2}
             sx={{
               p: { xs: 2, sm: 2.5 },
-              borderRadius: 4,
-              background: "#ffffff",
-              minWidth: 0,
+              borderRadius: 3,
+              textAlign: "center",
+              background: "linear-gradient(145deg, #ffffff, #edf4fc)",
             }}
           >
-            <Typography variant="body2" color="text.secondary">
-              {item.icon} {item.label}
+            <Typography sx={{ fontSize: "1.8rem", mb: 1 }}>
+              {item.icon}
+            </Typography>
+
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              fontWeight="medium"
+            >
+              {item.label}
             </Typography>
 
             <Typography
               variant="h6"
-              fontWeight="800"
-              sx={{
-                color: "#17324d",
-                mt: 1,
-                overflowWrap: "anywhere",
-              }}
+              fontWeight="bold"
+              sx={{ mt: 1, fontSize: { xs: "1rem", sm: "1.2rem" } }}
             >
               {item.value}
             </Typography>
@@ -81,5 +112,4 @@ function WeatherDetails({ weather, unit }) {
   );
 }
 
-export default WeatherDetails;
 

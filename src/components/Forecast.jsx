@@ -1,13 +1,10 @@
 
+
 import { Box, Paper, Typography } from "@mui/material";
+import { convertTemperature } from "../utils/temperature";
 
 function Forecast({ forecast, unit }) {
   if (!forecast?.length) return null;
-
-  const convertTemperature = (temperature) =>
-    Math.round(
-      unit === "F" ? (temperature * 9) / 5 + 32 : temperature
-    );
 
   return (
     <Box className="dashboard-section">
@@ -65,9 +62,9 @@ function Forecast({ forecast, unit }) {
             </Typography>
 
             <Typography fontWeight="800" color="#17324d">
-              {convertTemperature(day.maxTemperature)}°
+              {convertTemperature(day.maxTemperature, unit)}°
               {" / "}
-              {convertTemperature(day.minTemperature)}°
+              {convertTemperature(day.minTemperature, unit)}°
               {unit}
             </Typography>
 
@@ -82,4 +79,5 @@ function Forecast({ forecast, unit }) {
 }
 
 export default Forecast;
+
 
