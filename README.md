@@ -46,7 +46,7 @@ A responsive Weather Dashboard built using React and Material UI. It provides re
 
 4. Create a `.env` file in the project root:
 
-   `VITE_WEATHER_API_KEY=4e4753371107d34d7192b9601601bb03
+   VITE_WEATHER_API_KEY=your_openweather_api_key
 
 5. Start the development server:
 
