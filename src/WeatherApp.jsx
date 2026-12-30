@@ -24,7 +24,7 @@ import { getWeatherInfo } from "./services/weatherService";
 function WeatherApp() {
   const [weather, setWeather] = useState(null);
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [unit, setUnit] = useState("C");
   const [lastUpdated, setLastUpdated] = useState(null);
   const [lastSearchedCity, setLastSearchedCity] =
@@ -57,10 +57,35 @@ function WeatherApp() {
     }
   };
 
+ 
   useEffect(() => {
-    updateInfo("Chennai");
-  }, []);
+  let ignore = false;
 
+  const loadDefaultWeather = async () => {
+    try {
+      const result = await getWeatherInfo("Chennai");
+
+      if (!ignore) {
+        setWeather(result);
+        setLastUpdated(new Date());
+      }
+    } catch (err) {
+      if (!ignore) {
+        setError(err.message);
+      }
+    } finally {
+      if (!ignore) {
+        setLoading(false);
+      }
+    }
+  };
+
+  loadDefaultWeather();
+
+  return () => {
+    ignore = true;
+  };
+}, []);
   const handleRetry = () => {
     updateInfo(lastSearchedCity);
   };
