@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 
 import {
@@ -28,15 +27,14 @@ function WeatherApp() {
   const [loading, setLoading] = useState(false);
   const [unit, setUnit] = useState("C");
   const [lastUpdated, setLastUpdated] = useState(null);
-  const [lastSearchedCity, setLastSearchedCity] = useState("Chennai");
+  const [lastSearchedCity, setLastSearchedCity] =
+    useState("Chennai");
 
-  // Fetch weather information for the selected city.
   const updateInfo = async (city) => {
     const searchedCity = city?.trim();
 
-    // Validate empty search.
     if (!searchedCity) {
-      setError("Please enter a city name before searching.");
+      setError("Please enter a city name.");
       return;
     }
 
@@ -59,17 +57,14 @@ function WeatherApp() {
     }
   };
 
-  // Load Chennai weather when the application starts.
   useEffect(() => {
     updateInfo("Chennai");
   }, []);
 
-  // Retry the previous search.
   const handleRetry = () => {
     updateInfo(lastSearchedCity);
   };
 
-  // Switch between Celsius and Fahrenheit.
   const handleUnitChange = (event) => {
     setUnit(event.target.checked ? "F" : "C");
   };
@@ -79,111 +74,141 @@ function WeatherApp() {
       className="weather-dashboard"
       sx={{
         minHeight: "100vh",
-        py: { xs: 2, md: 5 },
-        px: { xs: 1, sm: 2 },
+        py: { xs: 1, md: 1.5 },
+        px: { xs: 1, md: 2 },
         background:
-          "linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%)",
+          "linear-gradient(135deg, #0f2027, #203a43, #2c5364)",
       }}
     >
-      <Container maxWidth="lg" className="dashboard-container">
+      <Container
+        maxWidth={false}
+        sx={{
+          maxWidth: "1600px",
+          px: "0 !important",
+        }}
+      >
         <Paper
-          elevation={10}
+          elevation={8}
           sx={{
-            p: { xs: 2, sm: 3, md: 4 },
-            borderRadius: { xs: 3, md: 5 },
-            background: "linear-gradient(145deg, #ffffff, #f1f6fc)",
-            boxShadow: "0 20px 60px rgba(0, 0, 0, 0.25)",
-            overflow: "hidden",
+            p: { xs: 1.5, md: 2 },
+            borderRadius: 3,
+            background:
+              "linear-gradient(145deg, #ffffff, #f1f6fc)",
           }}
         >
-          {/* Dashboard Header */}
-          <Box textAlign="center" sx={{ mb: 3 }}>
-            <CloudIcon
+          {/* Compact Header */}
+          <Box textAlign="center" sx={{ mb: 1 }}>
+            <Box
               sx={{
-                fontSize: 55,
-                color: "#1976d2",
-              }}
-            />
-
-            <Typography
-              variant="h3"
-              fontWeight="800"
-              textAlign="center"
-              sx={{
-                color: "#17324d",
-                mb: 1,
-                fontSize: { xs: "2rem", sm: "2.6rem" },
-                letterSpacing: "-1px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 1,
               }}
             >
-              Weather Dashboard
-            </Typography>
+              <CloudIcon
+                sx={{
+                  fontSize: { xs: 28, md: 34 },
+                  color: "#1976d2",
+                }}
+              />
 
-            <Typography color="text.secondary">
+              <Typography
+                component="h1"
+                sx={{
+                  fontWeight: 800,
+                  color: "#17324d",
+                  fontSize: {
+                    xs: "1.5rem",
+                    md: "1.9rem",
+                  },
+                  lineHeight: 1.2,
+                }}
+              >
+                Weather Dashboard
+              </Typography>
+            </Box>
+
+            <Typography
+              sx={{
+                color: "text.secondary",
+                fontSize: "0.8rem",
+                mt: 0.25,
+              }}
+            >
               Discover the weather anywhere in the world
             </Typography>
           </Box>
 
-          {/* City Search */}
-          <SearchBox onSearch={updateInfo} />
-
-          {/* Temperature Unit Switch */}
+          {/* Search and Unit Switch */}
           <Box
             sx={{
               display: "flex",
-              justifyContent: "center",
+              flexDirection: {
+                xs: "column",
+                md: "row",
+              },
               alignItems: "center",
-              mt: 3,
-              mb: 2,
+              justifyContent: "center",
               gap: 1,
+              mb: 1,
             }}
           >
-            <Typography
-              fontWeight={unit === "C" ? "bold" : "normal"}
-              color={unit === "C" ? "primary" : "text.secondary"}
-            >
-              °C
-            </Typography>
+            <SearchBox onSearch={updateInfo} />
 
-            <Switch
-              checked={unit === "F"}
-              onChange={handleUnitChange}
-              color="primary"
-            />
-
-            <Typography
-              fontWeight={unit === "F" ? "bold" : "normal"}
-              color={unit === "F" ? "primary" : "text.secondary"}
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 0.25,
+              }}
             >
-              °F
-            </Typography>
+              <Typography
+                fontSize="0.85rem"
+                fontWeight={unit === "C" ? 700 : 400}
+                color={unit === "C" ? "primary" : "text.secondary"}
+              >
+                °C
+              </Typography>
+
+              <Switch
+                size="small"
+                checked={unit === "F"}
+                onChange={handleUnitChange}
+                inputProps={{
+                  "aria-label": "Switch to Fahrenheit",
+                }}
+              />
+
+              <Typography
+                fontSize="0.85rem"
+                fontWeight={unit === "F" ? 700 : 400}
+                color={unit === "F" ? "primary" : "text.secondary"}
+              >
+                °F
+              </Typography>
+            </Box>
           </Box>
 
-          {/* Loading Indicator */}
+          {/* Loading */}
           {loading && (
             <Box
               textAlign="center"
-              sx={{ mt: 3, mb: 3 }}
+              sx={{ py: 3 }}
               role="status"
-              aria-live="polite"
             >
-              <CircularProgress size={45} />
+              <CircularProgress size={30} />
 
-              <Typography sx={{ mt: 2 }} fontWeight="medium">
+              <Typography sx={{ mt: 1 }}>
                 Fetching weather information...
-              </Typography>
-
-              <Typography variant="body2" color="text.secondary">
-                Please wait while we get the latest weather.
               </Typography>
             </Box>
           )}
 
-          {/* Error Message and Retry Button */}
+          {/* Error */}
           {!loading && error && (
             <Alert
               severity="error"
-              sx={{ mt: 3, mb: 2 }}
               action={
                 <Button
                   color="inherit"
@@ -198,56 +223,90 @@ function WeatherApp() {
             </Alert>
           )}
 
-          {/* Weather Dashboard Content */}
+          {/* Weather Dashboard */}
           {!loading && weather && !error && (
-            <>
-              {/* Current Weather */}
-              <InfoBox
-                info={weather}
-                unit={unit}
-              />
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 1,
+              }}
+            >
+              {/* Top Row */}
+              <Box
+                sx={{
+                  display: "grid",
+                  gridTemplateColumns: {
+                    xs: "1fr",
+                    md: "minmax(280px, 1fr) minmax(0, 2fr)",
+                  },
+                  gap: 1,
+                  alignItems: "stretch",
+                }}
+              >
+                {/* Current Weather */}
+                <Box sx={{ minWidth: 0 }}>
+                  <InfoBox
+                    info={weather}
+                    unit={unit}
+                  />
+                </Box>
 
-              {/* Additional Weather Details */}
-              <WeatherDetails
-                weather={weather}
-                unit={unit}
-              />
+                {/* Weather Details */}
+                <Box sx={{ minWidth: 0 }}>
+                  <WeatherDetails
+                    weather={weather}
+                    unit={unit}
+                  />
+                </Box>
+              </Box>
 
-              {/* Five Weather Highlight Cards */}
-              <WeatherHighlights
-                highlights={weather.highlights}
-              />
+              {/* Weather Highlights */}
+              <Box sx={{ minWidth: 0 }}>
+                <WeatherHighlights
+                  highlights={weather.highlights}
+                />
+              </Box>
 
               {/* Five-Day Forecast */}
-              <Forecast
-                forecast={weather.forecast}
-                unit={unit}
-              />
-            </>
+              <Box sx={{ minWidth: 0 }}>
+                <Forecast
+                  forecast={weather.forecast}
+                  unit={unit}
+                />
+              </Box>
+            </Box>
           )}
 
-          {/* Last Updated Time */}
-          {lastUpdated && (
-            <Typography
-              textAlign="center"
-              color="text.secondary"
-              variant="body2"
-              sx={{ mt: 2 }}
-            >
-              Last Updated: {lastUpdated.toLocaleString()}
-            </Typography>
-          )}
-
-          {/* Dashboard Footer */}
-          <Typography
-            textAlign="center"
-            color="text.secondary"
-            variant="caption"
-            display="block"
-            sx={{ mt: 4 }}
+          {/* Compact Footer */}
+          <Box
+            sx={{
+              mt: 1,
+              pt: 0.75,
+              borderTop: "1px solid #dce3ec",
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: 0.5,
+            }}
           >
-            Weather data powered by OpenWeatherMap
-          </Typography>
+            {lastUpdated && (
+              <Typography
+                color="text.secondary"
+                variant="caption"
+              >
+                Last Updated: {lastUpdated.toLocaleString()}
+              </Typography>
+            )}
+
+            <Typography
+              color="text.secondary"
+              variant="caption"
+            >
+              Powered by OpenWeatherMap
+            </Typography>
+          </Box>
         </Paper>
       </Container>
     </Box>

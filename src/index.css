@@ -1,74 +1,60 @@
-
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
-* {
+/* Global Reset */
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* HTML */
 html {
+  width: 100%;
+  min-height: 100%;
   scroll-behavior: smooth;
 }
 
+/* Body */
 body {
   font-family: "Inter", sans-serif;
   min-width: 320px;
   min-height: 100vh;
   color: #172b4d;
   background: #eef4fb;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+/* Root Application */
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Form Elements */
 button,
-input {
+input,
+select,
+textarea {
   font-family: inherit;
 }
 
-#root {
-  min-height: 100vh;
-  width: 100%;
-}
-
+/* Images */
 img {
+  display: block;
   max-width: 100%;
+  height: auto;
 }
 
+/* Text Selection */
 ::selection {
   background: #9cc9ff;
   color: #102a43;
 }
 
-/* Smooth scrolling for dashboard sections */
-.weather-dashboard {
-  width: 100%;
-  min-height: 100vh;
-}
-
-/* Main dashboard container */
-.dashboard-container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 24px;
-}
-
-/* Dashboard section spacing */
-.dashboard-section {
-  margin-top: 28px;
-}
-
-/* Weather cards */
-.weather-card {
-  border-radius: 20px !important;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.weather-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(20, 50, 90, 0.12);
-}
-
-/* Scrollbar styling */
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -83,70 +69,19 @@ img {
   background: transparent;
 }
 
-/* Mobile styling */
-@media (max-width: 600px) {
-  .dashboard-container {
-    padding: 14px;
-  }
-
-  .dashboard-section {
-    margin-top: 20px;
-  }
+/* Accessibility */
+:focus-visible {
+  outline: 2px solid #1976d2;
+  outline-offset: 3px;
 }
 
-/* =================================
-   RESPONSIVE WEATHER DASHBOARD
-================================= */
-
-/* Small mobile devices */
-@media screen and (max-width: 480px) {
-  .dashboard-container {
-    padding: 10px !important;
+/* Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
-
-  .weather-dashboard {
-    padding: 12px 4px !important;
-  }
-
-  .dashboard-section {
-    margin-top: 18px;
-  }
-
-  .weather-card {
-    border-radius: 14px !important;
-  }
-
-  h5 {
-    font-size: 1.15rem !important;
-  }
-}
-
-/* Mobile and tablet */
-@media screen and (max-width: 768px) {
-  .dashboard-container {
-    width: 100%;
-  }
-
-  .dashboard-section {
-    margin-top: 22px;
-  }
-
-  .weather-card:hover {
-    transform: none;
-  }
-}
-
-/* Tablet and small laptop */
-@media screen and (min-width: 769px) and (max-width: 1024px) {
-  .dashboard-container {
-    max-width: 960px;
-    padding: 20px;
-  }
-}
-
-/* Prevent horizontal page overflow */
-html,
-body {
-  max-width: 100%;
-  overflow-x: hidden;
 }

@@ -1,5 +1,3 @@
-
-
 import { useState } from "react";
 import {
   Box,
@@ -35,16 +33,18 @@ function SearchBox({ onSearch }) {
       onSubmit={handleSearch}
       sx={{
         display: "flex",
-        flexDirection: { xs: "column", sm: "row" },
-        gap: 1.5,
+        flexDirection: { xs: "row", sm: "row" },
+        alignItems: "flex-start",
+        gap: 1,
         width: "100%",
-        maxWidth: 650,
+        maxWidth: 600,
         mx: "auto",
-        mt: 3,
+        mt: 1.5,
       }}
     >
       <TextField
         fullWidth
+        size="small"
         value={city}
         onChange={(event) => {
           setCity(event.target.value);
@@ -52,18 +52,29 @@ function SearchBox({ onSearch }) {
         }}
         placeholder="Search city or location..."
         error={Boolean(error)}
-        helperText={error || " "}
+        helperText={error || undefined}
+        inputProps={{
+          "aria-label": "Search city or location",
+        }}
         InputProps={{
           startAdornment: (
             <InputAdornment position="start">
-              <LocationCityIcon color="action" />
+              <LocationCityIcon
+                color="action"
+                fontSize="small"
+              />
             </InputAdornment>
           ),
         }}
         sx={{
+          minWidth: 0,
           "& .MuiOutlinedInput-root": {
-            borderRadius: 3,
+            borderRadius: 2.5,
             backgroundColor: "#ffffff",
+            height: { xs: 42, sm: 44 },
+          },
+          "& .MuiInputBase-input": {
+            fontSize: { xs: "0.85rem", sm: "0.95rem" },
           },
         }}
       />
@@ -73,15 +84,17 @@ function SearchBox({ onSearch }) {
         variant="contained"
         startIcon={<SearchIcon />}
         sx={{
-          minWidth: { xs: "100%", sm: 145 },
-          height: 56,
-          borderRadius: 3,
+          minWidth: { xs: 90, sm: 115 },
+          height: { xs: 42, sm: 44 },
+          borderRadius: 2.5,
           fontWeight: 700,
           textTransform: "none",
-          fontSize: "1rem",
-          background: "linear-gradient(135deg, #1976d2, #1565c0)",
+          fontSize: "0.9rem",
+          background:
+            "linear-gradient(135deg, #1976d2, #1565c0)",
           "&:hover": {
-            background: "linear-gradient(135deg, #1565c0, #0d47a1)",
+            background:
+              "linear-gradient(135deg, #1565c0, #0d47a1)",
           },
         }}
       >

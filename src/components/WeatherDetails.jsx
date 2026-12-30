@@ -1,5 +1,3 @@
-
-
 import { Box, Paper, Typography } from "@mui/material";
 import { convertTemperature } from "../utils/temperature";
 
@@ -10,7 +8,7 @@ export default function WeatherDetails({ weather, unit }) {
     if (!timestamp) return "--";
 
     const localTime = new Date(
-      (timestamp + weather.timezone) * 1000
+      (timestamp + (weather.timezone ?? 0)) * 1000
     );
 
     return localTime.toLocaleTimeString("en-US", {
@@ -55,56 +53,94 @@ export default function WeatherDetails({ weather, unit }) {
   ];
 
   return (
-    <Box className="dashboard-section">
+    <Box
+      sx={{
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        gap: 0.75,
+        minWidth: 0,
+      }}
+    >
+      {/* Section Heading */}
       <Typography
-        variant="h5"
-        fontWeight="bold"
-        sx={{ mb: 2, color: "#ffffff" }}
+        component="h2"
+        sx={{
+          fontWeight: 700,
+          fontSize: "1rem",
+          lineHeight: 1.2,
+          color: "#17324d",
+        }}
       >
         Weather Details
       </Typography>
 
+      {/* Compact Details Grid */}
       <Box
         sx={{
           display: "grid",
           gridTemplateColumns: {
-            xs: "repeat(2, 1fr)",
-            sm: "repeat(3, 1fr)",
+            xs: "repeat(2, minmax(0, 1fr))",
+            sm: "repeat(3, minmax(0, 1fr))",
           },
-          gap: 2,
+          gap: 0.75,
+          flex: 1,
         }}
       >
         {details.map((item) => (
           <Paper
             key={item.label}
-            elevation={3}
+            elevation={0}
             className="weather-card"
             sx={{
-              p: { xs: 2, sm: 2.5 },
-              borderRadius: 3,
-              textAlign: "center",
-              background: "linear-gradient(145deg, #ffffff, #edf4fc)",
+              p: { xs: 0.75, md: 1 },
+              borderRadius: 2,
+              minWidth: 0,
+              minHeight: 54,
+              border: "1px solid #dce7f3",
+              background:
+                "linear-gradient(145deg, #ffffff, #edf4fc)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 0.75,
             }}
           >
-            <Typography sx={{ fontSize: "1.8rem", mb: 1 }}>
+            {/* Weather Icon */}
+            <Typography
+              component="span"
+              sx={{
+                fontSize: "1.3rem",
+                lineHeight: 1,
+                flexShrink: 0,
+              }}
+            >
               {item.icon}
             </Typography>
 
-            <Typography
-              variant="body2"
-              color="text.secondary"
-              fontWeight="medium"
-            >
-              {item.label}
-            </Typography>
+            {/* Label and Value */}
+            <Box sx={{ minWidth: 0 }}>
+              <Typography
+                sx={{
+                  fontSize: "0.75rem",
+                  color: "#526579",
+                  lineHeight: 1.2,
+                }}
+              >
+                {item.label}
+              </Typography>
 
-            <Typography
-              variant="h6"
-              fontWeight="bold"
-              sx={{ mt: 1, fontSize: { xs: "1rem", sm: "1.2rem" } }}
-            >
-              {item.value}
-            </Typography>
+              <Typography
+                sx={{
+                  fontWeight: 700,
+                  fontSize: "0.9rem",
+                  color: "#17365d",
+                  lineHeight: 1.3,
+                }}
+              >
+                {item.value}
+              </Typography>
+            </Box>
           </Paper>
         ))}
       </Box>

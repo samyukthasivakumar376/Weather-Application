@@ -1,5 +1,3 @@
-
-
 import { Box, Paper, Typography, Chip } from "@mui/material";
 import { convertTemperature } from "../utils/temperature";
 
@@ -8,76 +6,105 @@ export default function InfoBox({ info, unit }) {
 
   return (
     <Paper
-      elevation={4}
+      elevation={0}
       className="weather-card"
       sx={{
-        p: { xs: 2, sm: 3, md: 4 },
-        borderRadius: 4,
+        p: { xs: 1.5, md: 1.5 },
+        height: "100%",
+        boxSizing: "border-box",
+        borderRadius: 3,
         textAlign: "center",
         background: "linear-gradient(135deg, #dbeafe, #eff6ff)",
         color: "#17324d",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
+        gap: 0.5,
       }}
     >
-      <Typography variant="h5" fontWeight="bold" gutterBottom>
+      {/* City and Country */}
+      <Typography
+        fontWeight="bold"
+        sx={{
+          fontSize: { xs: "1.1rem", md: "1.25rem" },
+          lineHeight: 1.2,
+        }}
+      >
         {info.city}, {info.country}
       </Typography>
 
+      {/* Weather Icon and Temperature */}
       <Box
         sx={{
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          flexWrap: "wrap",
-          gap: 2,
-          my: 2,
+          gap: 0.5,
+          my: 0,
         }}
       >
         {info.weatherIcon && (
           <Box
             component="img"
-            src={`https://openweathermap.org/img/wn/${info.weatherIcon}@4x.png`}
+            src={`https://openweathermap.org/img/wn/${info.weatherIcon}@2x.png`}
             alt={info.description || "Weather condition"}
-            sx={{ width: { xs: 100, sm: 130 }, height: "auto" }}
+            sx={{
+              width: { xs: 48, md: 56 },
+              height: { xs: 48, md: 56 },
+            }}
           />
         )}
 
         <Typography
-          variant="h2"
           fontWeight="bold"
-          sx={{ fontSize: { xs: "3rem", sm: "4rem" } }}
+          sx={{
+            fontSize: { xs: "2rem", md: "2.5rem" },
+            lineHeight: 1,
+          }}
         >
           {convertTemperature(info.temperature, unit)}°{unit}
         </Typography>
       </Box>
 
+      {/* Weather Description */}
       <Typography
-        variant="h6"
-        sx={{ textTransform: "capitalize", mb: 2 }}
+        sx={{
+          textTransform: "capitalize",
+          fontSize: "0.9rem",
+          fontWeight: 500,
+          lineHeight: 1.2,
+        }}
       >
         {info.description}
       </Typography>
 
+      {/* Maximum and Minimum Temperature */}
       <Box
         sx={{
           display: "flex",
           justifyContent: "center",
           flexWrap: "wrap",
-          gap: 2,
+          gap: 0.5,
+          mt: 0.5,
         }}
       >
         <Chip
+          size="small"
           label={`H: ${convertTemperature(info.maxTemperature, unit)}°${unit}`}
           color="error"
           variant="outlined"
+          sx={{ height: 22, fontSize: "0.7rem" }}
         />
 
         <Chip
+          size="small"
           label={`L: ${convertTemperature(info.minTemperature, unit)}°${unit}`}
           color="primary"
           variant="outlined"
+          sx={{ height: 22, fontSize: "0.7rem" }}
         />
       </Box>
     </Paper>
   );
 }
-
