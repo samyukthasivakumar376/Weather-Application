@@ -1,42 +1,58 @@
 # Weather Application
 
-A responsive Weather Dashboard built using React and Material UI. It provides real-time weather information, a five-day forecast, and detailed weather highlights for cities around the world.
+Student: Samyuktha A S  
+Domain: Frontend Development  
+Project: Weather Application  
+GitHub: https://github.com/samyukthasivakumar376/Weather-Application
 
-## Features
+## 1. Overview
 
-- Search weather by city name.
-- Real-time temperature and weather conditions.
-- Celsius and Fahrenheit conversion.
-- Five-day weather forecast.
-- Weather highlights:
-  - UV Index
-  - Humidity
-  - Wind Speed
-  - Visibility
-  - Atmospheric Pressure
-- Mini trend graphs.
-- Sunrise and sunset timings.
-- Loading indicators and error handling.
-- Retry option for failed requests.
-- Responsive design for mobile, tablet, and desktop.
+The Weather Application is a responsive web application developed using React and Material UI. It allows users to search for locations around the world and view current weather information along with upcoming weather forecasts.
 
-## Technologies Used
+The application integrates the OpenWeatherMap API to retrieve real-time weather information and display it in a user-friendly dashboard.
 
-- React
+## 2. Tech Stack
+
+- React.js
 - JavaScript
 - Vite
-- Material UI
+- Material UI (MUI)
+- CSS3
 - OpenWeatherMap API
-- Open-Meteo API
-- CSS
+- Git and GitHub
 
-## Installation and Setup
+## 3. Features
+
+- Search weather by city or location.
+- Display current temperature and weather conditions.
+- Display feels-like, minimum and maximum temperatures.
+- Show atmospheric pressure and humidity.
+- Display wind speed.
+- Show upcoming five-day weather forecast.
+- Display weather icons based on conditions.
+- Celsius and Fahrenheit temperature conversion.
+- Loading indicators and error handling.
+- Responsive weather dashboard.
+
+## 4. Screenshots
+
+Project screenshots will be added here.
+
+## 5. Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
 
 1. Clone the repository:
 
    `git clone https://github.com/samyukthasivakumar376/Weather-Application.git`
 
-2. Navigate to the project folder:
+2. Open the project folder:
 
    `cd Weather-Application`
 
@@ -44,29 +60,45 @@ A responsive Weather Dashboard built using React and Material UI. It provides re
 
    `npm install`
 
-4. Create a `.env` file in the project root:
+4. Create a `.env` file in the project root.
 
-   VITE_WEATHER_API_KEY=your_openweather_api_key
+5. Add your OpenWeatherMap API key:
 
-5. Start the development server:
+   `VITE_WEATHER_API_KEY=your_api_key_here`
+
+6. Start the development server:
 
    `npm run dev`
 
-6. Open the local URL displayed in your terminal.
+## 6. Environment Variables
 
-## Production Build
+| Variable | Description |
+|---|---|
+| VITE_WEATHER_API_KEY | OpenWeatherMap API key |
 
-Run:
+Never commit the actual API key.
+
+## 7. Build and Quality Checks
+
+Run the production build:
 
 `npm run build`
 
-## APIs Used
+Run lint:
 
-- OpenWeatherMap: Current weather, geocoding, and five-day forecast.
-- Open-Meteo: UV Index data.
+`npm run lint`
 
-## Developer
+## 8. API Provider
 
-Samyuktha A.S.
+OpenWeatherMap: https://openweathermap.org/api
 
-GitHub: https://github.com/samyukthasivakumar376
+## 9. Known Limitations
+
+- Weather information depends on the availability and accuracy of the external weather API.
+- Forecast information is based on the provider's available forecast data.
+
+## 10. Author
+
+**Samyuktha A S**  
+B.Tech Bioinformatics  
+SASTRA Deemed University
