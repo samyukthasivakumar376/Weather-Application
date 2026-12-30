@@ -37,7 +37,10 @@ The application integrates the OpenWeatherMap API to retrieve real-time weather 
 ## 4. Screenshots
 
 Project screenshots will be added here.
-![alt text](image.png)
+
+### Weather Dashboard
+
+![Weather Dashboard](screenshots/weather-dashboard.png)
 
 ## 5. Getting Started
 
